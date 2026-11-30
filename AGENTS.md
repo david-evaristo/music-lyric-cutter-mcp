@@ -16,7 +16,7 @@ Focused verification:
 
 ```bash
 uv run pytest -q tests/test_tools.py
-uv run pytest -q -k music_lyric_cutter
+uv run pytest -q -k pipeline
 ```
 
 Run from the repository root.
@@ -24,10 +24,12 @@ Run from the repository root.
 ## Architecture
 
 - FastMCP 3.x server using the `src/music_lyric_cutter_mcp/` layout.
-- `server.py` configures `stderr` logging, initializes `FastMCP`, and registers `tools.py`, `resources.py`, and `prompts.py`.
-- `tools.py` defines the `music_lyric_cutter` MCP wrapper, `SongSegmentationResult` output schema, and `ToolError` mapping; business logic lives in `music_lyric_cutter.py`.
+- `server.py` exposes `create_server()` and `main()` (which configures `stderr` logging) and registers `mcp/tools.py`, `mcp/resources.py`, and `mcp/prompts.py`.
+- `mcp/schemas.py` defines `SongSegmentationResult` output schema.
+- `mcp/tools.py` defines the `music_lyric_cutter` MCP wrapper and `ToolError` mapping; business logic lives in `services/pipeline.py` and `services/srt.py`.
+- `adapters/` isolates external integrations: `youtube.py` (`YoutubeDL`), `transcription.py` (`WhisperModel`), and `ffmpeg.py` (`subprocess.run`).
 - `config.py` uses `pydantic-settings` with the `MUSIC_LYRIC_CUTTER_MCP_` prefix and loads `.env`.
-- Tests use `fastmcp.client.Client(mcp)` and monkeypatch `process_song` or external integrations (`YoutubeDL`, `WhisperModel`, `subprocess.run`).
+- Tests use `fastmcp.client.Client(create_server(...))` and monkeypatch `process_song` or external integrations (`YoutubeDL`, `WhisperModel`, `subprocess.run`).
 
 ## Important Paths
 
@@ -44,4 +46,4 @@ Run from the repository root.
 
 - `strict_input_validation=True` and `mask_error_details=True` are enabled on `FastMCP`.
 - Ruff targets Python 3.11 with a 100-character line limit.
-- `process_song` writes `audio-completo/`, `legenda-completo/`, and `segmentos/` under `output_root`.
+- `process_song` automatically creates `output_root` and writes `full-audio/`, `subtitles/`, and `segments/` under `<output_root>/<artist-slug>/<song-slug>/`.

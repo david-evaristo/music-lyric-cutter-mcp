@@ -8,14 +8,24 @@ from pathlib import Path
 
 from faster_whisper import WhisperModel
 
-from music_lyric_cutter_mcp.utils import seconds_to_srt, slugify
+from music_lyric_cutter_mcp.services.srt import seconds_to_srt
+from music_lyric_cutter_mcp.utils.text import slugify
 
 logger = logging.getLogger(__name__)
 
 
 @lru_cache(maxsize=4)
 def _get_model(model_name: str, device: str, compute_type: str) -> WhisperModel:
-    """Load and cache a WhisperModel instance, preferring local cache first."""
+    """Load and cache a `WhisperModel` instance, preferring local cache first.
+
+    Args:
+        model_name: Whisper model identifier.
+        device: Target compute device (e.g. `"cpu"` or `"cuda"`).
+        compute_type: Quantization / compute type (e.g. `"int8"`).
+
+    Returns:
+        Loaded `WhisperModel` instance.
+    """
     logger.info("Loading Whisper model: %s", model_name)
     try:
         return WhisperModel(
@@ -35,7 +45,9 @@ def transcribe_audio(
     artist: str = "",
     title: str = "",
     model_name: str = "tiny",
-    language: str = "en",
+    language: str | None = None,
+    device: str = "cpu",
+    compute_type: str = "int8",
 ) -> Path:
     """Transcribe an audio file and write an SRT subtitle file.
 
@@ -44,14 +56,16 @@ def transcribe_audio(
         subtitles_dir: Directory where the generated SRT file will be saved.
         artist: Artist name used to build the output filename.
         title: Song title used to build the output filename.
-        model_name: faster-whisper model identifier.
-        language: Spoken/sung language code for transcription.
+        model_name: `faster-whisper` model identifier.
+        language: Optional ISO language code; auto-detected when `None`.
+        device: Target compute device for Whisper.
+        compute_type: Quantization / compute type for Whisper.
 
     Returns:
         Path to the generated SRT file.
 
     Raises:
-        FileNotFoundError: If ``audio_path`` does not exist.
+        FileNotFoundError: If `audio_path` does not exist.
     """
     source = Path(audio_path)
     if not source.exists():
@@ -60,7 +74,7 @@ def transcribe_audio(
     out_dir = Path(subtitles_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    model = _get_model(model_name, "cpu", "int8")
+    model = _get_model(model_name, device, compute_type)
     logger.info("Starting audio transcription for %s", source)
 
     segments, _ = model.transcribe(

@@ -8,7 +8,7 @@ from typing import Any
 
 from yt_dlp import YoutubeDL
 
-from music_lyric_cutter_mcp.utils import similarity
+from music_lyric_cutter_mcp.utils.text import similarity
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +21,7 @@ def search_audio_candidate(title: str, artist: str) -> dict[str, Any]:
         artist: Artist name.
 
     Returns:
-        Metadata dictionary of the selected YouTube entry, including ``_match_score``.
+        Metadata dictionary of the selected YouTube entry, including `_match_score`.
 
     Raises:
         RuntimeError: If no usable candidate is found or match confidence is too low.

@@ -18,7 +18,8 @@ async def test_segment_song_prompt(client):
     assert "title: Song" in text
     assert "artist: Artist" in text
     assert "audio_path: null" in text
-    assert "allow_download: True" in text
+    assert "allow_download: False" in text
+    assert "language: null (auto-detect)" in text
 
 
 async def test_segment_song_prompt_with_local_audio(client):
@@ -31,9 +32,11 @@ async def test_segment_song_prompt_with_local_audio(client):
     assert "use this local audio file" in text
 
 
-async def test_segment_song_prompt_allows_download_false(client):
+async def test_segment_song_prompt_allows_download_true(client):
     result = await client.get_prompt(
         "segment_song",
-        {"title": "Song", "artist": "Artist", "allow_download": "no"},
+        {"title": "Song", "artist": "Artist", "allow_download": "yes", "language": "en"},
     )
-    assert "allow_download: False" in _prompt_text(result)
+    text = _prompt_text(result)
+    assert "allow_download: True" in text
+    assert "language: en" in text
