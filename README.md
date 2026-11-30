@@ -53,3 +53,25 @@ Environment variables (prefix `MUSIC_LYRIC_CUTTER_MCP_`):
 | `WHISPER_DEVICE` | `cpu` | Compute device for `faster-whisper` |
 | `WHISPER_COMPUTE_TYPE` | `int8` | Compute/quantization type for `faster-whisper` |
 | `MIN_SEGMENT_DURATION_SECONDS` | `1.0` | Minimum segment duration before merging |
+
+### MCP Client Configuration
+
+Example `mcpServers` entry using `uvx` pinned to a release tag:
+
+```json
+{
+  "mcpServers": {
+    "music-lyric-cutter": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/david-evaristo/music-lyric-cutter-mcp.git@v0.1.0",
+        "music-lyric-cutter-mcp"
+      ],
+      "env": {
+        "MUSIC_LYRIC_CUTTER_MCP_OUTPUT_ROOT": "~/music-lyric-cutter-output"
+      }
+    }
+  }
+}
+```
