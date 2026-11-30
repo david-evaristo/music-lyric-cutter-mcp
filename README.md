@@ -97,7 +97,7 @@ Edit your `claude_desktop_config.json`:
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/david-evaristo/music-lyric-cutter-mcp.git@v0.1.0",
+        "git+https://github.com/david-evaristo/music-lyric-cutter-mcp.git@v0.1.1",
         "music-lyric-cutter-mcp"
       ],
       "env": {
@@ -121,7 +121,7 @@ Register the server using `claude mcp add`:
 ```bash
 claude mcp add music-lyric-cutter -s user \
   --env MUSIC_LYRIC_CUTTER_MCP_OUTPUT_ROOT=~/music-lyric-cutter-output \
-  -- uvx --from git+https://github.com/david-evaristo/music-lyric-cutter-mcp.git@v0.1.0 music-lyric-cutter-mcp
+  -- uvx --from git+https://github.com/david-evaristo/music-lyric-cutter-mcp.git@v0.1.1 music-lyric-cutter-mcp
 ```
 
 </details>
@@ -132,7 +132,7 @@ claude mcp add music-lyric-cutter -s user \
 In Cursor Settings > Features > MCP Servers:
 - **Name**: `music-lyric-cutter`
 - **Type**: `command`
-- **Command**: `uvx --from git+https://github.com/david-evaristo/music-lyric-cutter-mcp.git@v0.1.0 music-lyric-cutter-mcp`
+- **Command**: `uvx --from git+https://github.com/david-evaristo/music-lyric-cutter-mcp.git@v0.1.1 music-lyric-cutter-mcp`
 - Configure `MUSIC_LYRIC_CUTTER_MCP_*` environment variables via your `.env` or client settings.
 
 </details>
@@ -221,8 +221,8 @@ uv run music-lyric-cutter-mcp
 Releases follow [Semantic Versioning](https://semver.org/):
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 ---

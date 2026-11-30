@@ -1,6 +1,6 @@
 [project]
 name = "music-lyric-cutter-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for song transcription and per-line audio segmentation."
 license = "MIT"
 readme = "README.md"

@@ -9,7 +9,7 @@ async def test_server_config_resource(client, test_settings):
     assert result
     payload = json.loads(result[0].text)
     assert payload["name"] == test_settings.server_name
-    assert payload["version"] == "0.1.0"
+    assert payload["version"] == "0.1.1"
     assert payload["output_root"] == str(test_settings.output_root)
 
 
