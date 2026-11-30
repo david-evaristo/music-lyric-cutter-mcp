@@ -1,0 +1,21 @@
+{
+  "$schema": "https://gofastmcp.com/public/schemas/fastmcp.json/v1.json",
+  "source": {
+    "path": "src/music_lyric_cutter_mcp/server.py",
+    "entrypoint": "mcp"
+  },
+  "environment": {
+    "python": ">=3.11",
+    "dependencies": [
+      "faster-whisper>=1.2.1",
+      "fastmcp>=3.2.4",
+      "pydantic>=2.6",
+      "pydantic-settings>=2.6",
+      "yt-dlp>=2026.3"
+    ]
+  },
+  "deployment": {
+    "transport": "stdio",
+    "log_level": "INFO"
+  }
+}

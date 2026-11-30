@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.coverage
+.idea/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.env
+# keep uv.lock tracked
+dist/
+build/
+*.egg-info/
+
+/.vscode/mcp.json
