@@ -2,6 +2,7 @@
 name = "music-lyric-cutter-mcp"
 version = "0.1.0"
 description = "MCP server for song transcription and per-line audio segmentation."
+license = "MIT"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
